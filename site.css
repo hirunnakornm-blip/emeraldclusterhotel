@@ -303,8 +303,8 @@ table.grid tbody .thi svg{color:var(--acc)}
 /* downloads */
 .dlrow{margin-top:16px}
 .dlq small{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--mute)}
-.dl-band{padding-top:0}
-.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(18px,3vw,36px);align-items:start;border-top:1px solid var(--line);padding-top:clamp(28px,4vw,44px)}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(18px,3vw,36px);align-items:start}
+.dl-line{padding-top:0}.dl-line .dl{border-top:1px solid var(--line);padding-top:clamp(28px,4vw,44px)}
 .dl-list{display:grid;gap:12px}
 .dlcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 18px 14px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s}
 .dlcard:hover{border-color:var(--acc)}

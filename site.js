@@ -2,6 +2,7 @@
 const LANGS=['th','en','zh'];
 let lang='th';
 try{const s=localStorage.getItem('rh-lang');if(LANGS.includes(s))lang=s}catch(e){}
+try{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))lang=q}catch(e){}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
 // words used by script-built text

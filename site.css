@@ -317,6 +317,38 @@ table.grid tbody .thi svg{color:var(--acc)}
 .dl-go{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:4px;background:var(--acc);color:#fff;font-weight:500;font-size:14px;white-space:nowrap}
 .dl-go svg{width:18px;height:18px}
 @media(max-width:700px){.dl{grid-template-columns:1fr}.dlcard{gap:12px;padding:12px}.dl-go{padding:0 10px}.dl-go>span{display:none}}
+/* Group vs F.I.T. rate plans */
+.plans{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:26px;align-items:stretch}
+.plan{position:relative;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:24px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.plan.grp{border:2px solid var(--acc)}
+.plan-badge{position:absolute;top:-14px;right:18px;background:var(--acc);color:#fff;font-size:13px;font-weight:600;padding:5px 12px;border-radius:3px;white-space:nowrap}
+.plan-k{margin:0;font-size:12px;letter-spacing:.16em;font-weight:600;color:var(--acc)}
+.plan.fit .plan-k{color:var(--mute)}
+.plan h3{font-size:24px}
+.plan-cond{display:flex;align-items:center;gap:8px;margin:0;font-size:15px}
+.plan-cond svg{width:20px;height:20px;color:var(--acc);flex:none}
+.plan.fit .plan-cond svg{color:var(--mute)}
+.plan-rates{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+.plan-rates li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.plan-rates li span{font-weight:500}
+.plan-rates b{font-size:24px;font-weight:600;line-height:1;white-space:nowrap}
+.plan.grp .plan-rates b,.plan.grp .plan-one b{color:var(--acc)}
+.plan-rates small,.plan-one small{font-size:13px;font-weight:500;color:var(--mute)}
+.plan-one{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.plan-one b{font-size:46px;font-weight:600;line-height:1}
+.plan-unit{margin:auto 0 0;padding-top:4px;font-size:13px;color:var(--mute)}
+.joinbar{display:flex;gap:14px;align-items:flex-start;margin-top:16px;padding:16px 18px;border-radius:6px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc)}
+.joinbar svg{width:28px;height:28px;color:var(--acc);flex:none;margin-top:2px}
+.joinbar b{display:block;font-size:16px;margin-bottom:2px}
+.terms{margin-top:12px;padding:16px 18px 16px 18px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.terms h4{margin:0 0 8px;font-size:15px;font-weight:600}
+.terms ol{margin:0;padding-left:20px;display:grid;gap:5px;font-size:14px;color:var(--mute)}
+.fitline{display:flex;align-items:baseline;gap:8px;margin:-6px 0 0;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.fitline span:first-child{font-weight:600;color:var(--ink);font-size:12px;letter-spacing:.08em;border:1px solid var(--line);padding:2px 6px;border-radius:3px}
+.fitline b{color:var(--ink);font-weight:600;font-size:16px}
+.pb-fit{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.pricebox .pb-fit b{font-size:17px;color:var(--ink);line-height:1.2}
+@media(max-width:760px){.plans{grid-template-columns:1fr;gap:24px}}
 
 .m-pal{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%239C6A6F' stroke-opacity='.16' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 60 Q30 44 60 0 Q90 44 120 60 Q90 76 60 120 Q30 76 0 60Z'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Cpath d='M56.5 53 v14 M56.5 53 h4.5 a3.8 3.8 0 0 1 0 7.6 h-4.5 M53.5 67 h6'/%3E%3Cpath d='M60 44 q3 -5 0 -9 q-3 4 0 9 M60 76 q3 5 0 9 q-3 -4 0 -9 M44 60 q-5 3 -9 0 q4 -3 9 0 M76 60 q5 3 9 0 q-4 -3 -9 0'/%3E%3Cpath d='M0 0 q6 10 0 20 M120 0 q-6 10 0 20 M0 100 q6 10 0 20 M120 100 q-6 10 0 20'/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=dark] .m-pal{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E2B9BD' stroke-opacity='.13' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 60 Q30 44 60 0 Q90 44 120 60 Q90 76 60 120 Q30 76 0 60Z'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Cpath d='M56.5 53 v14 M56.5 53 h4.5 a3.8 3.8 0 0 1 0 7.6 h-4.5 M53.5 67 h6'/%3E%3Cpath d='M60 44 q3 -5 0 -9 q-3 4 0 9 M60 76 q3 5 0 9 q-3 -4 0 -9 M44 60 q-5 3 -9 0 q4 -3 9 0 M76 60 q5 3 9 0 q-4 -3 -9 0'/%3E%3Cpath d='M0 0 q6 10 0 20 M120 0 q-6 10 0 20 M0 100 q6 10 0 20 M120 100 q-6 10 0 20'/%3E%3C/g%3E%3C/svg%3E")}

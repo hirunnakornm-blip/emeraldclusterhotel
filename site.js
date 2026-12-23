@@ -7,17 +7,17 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
 // words used by script-built text
 const W={
- th:{room:'ห้อง',night:'คืน',twin:'ห้องเตียงคู่ (2 คน)',triple:'ห้องสามเตียง (3 คน)',total:'รวมห้องที่ต้องใช้',est:'ประมาณค่าห้อง',per:'ต่อห้อง ต่อคืน',
+ th:{pg:'ราคา Group (6 ห้องขึ้นไป)',pf:'ราคา F.I.T. (1–5 ห้อง)',room:'ห้อง',night:'คืน',twin:'ห้องเตียงคู่ (2 คน)',triple:'ห้องสามเตียง (3 คน)',total:'รวมห้องที่ต้องใช้',est:'ประมาณค่าห้อง',per:'ต่อห้อง ต่อคืน',
   over:'กรุ๊ปนี้เกินจำนวนห้องที่โรงแรมนี้มี ผมแบ่งไปพักที่ {x} ได้ บอกผมได้เลย',copied:'คัดลอกแล้ว ส่งทาง LINE หรืออีเมลได้เลย',
   copyfail:'คัดลอกไม่ได้ ลองเลือกข้อความแล้วกดคัดลอกเอง',hello:'สวัสดีครับคุณวิน ขอราคากรุ๊ปครับ',
   f:{hotel:'โรงแรม',name:'ชื่อ',co:'บริษัท',ct:'ติดต่อกลับ',in:'เข้าพัก',out:'ออก',pax:'จำนวนคน',rooms:'ห้องที่ต้องการ',need:'ต้องการเพิ่ม',note:'หมายเหตุ'},
   needs:{bf:'อาหารเช้า',meal:'อาหารกรุ๊ป กลางวัน/เย็น',meet:'ห้องประชุม',bus:'ที่จอดรถบัส'},roomask:'สนใจห้อง'},
- en:{room:'rooms',night:'nights',twin:'Twin rooms (2 pax)',triple:'Triple rooms (3 pax)',total:'Rooms needed',est:'Estimated room cost',per:'per room / night',
+ en:{pg:'Group rate (6+ rooms)',pf:'F.I.T. rate (1–5 rooms)',room:'rooms',night:'nights',twin:'Twin rooms (2 pax)',triple:'Triple rooms (3 pax)',total:'Rooms needed',est:'Estimated room cost',per:'per room / night',
   over:'This group is bigger than what this hotel has in that room type. I can put the rest at {x}. Just tell me.',copied:'Copied. Paste it into LINE or email.',
   copyfail:'Could not copy. Please select the text and copy it.',hello:'Hi Win, I would like a group quote.',
   f:{hotel:'Hotel',name:'Name',co:'Company',ct:'Contact',in:'Check-in',out:'Check-out',pax:'Guests',rooms:'Rooms',need:'Also need',note:'Note'},
   needs:{bf:'Breakfast',meal:'Group lunch / dinner',meet:'Meeting room',bus:'Coach parking'},roomask:'Interested in'},
- zh:{room:'间',night:'晚',twin:'双床房（2人）',triple:'三人房（3人）',total:'所需房间',est:'预估房费',per:'每间每晚',
+ zh:{pg:'团队价（6间及以上）',pf:'散客价（1–5间）',room:'间',night:'晚',twin:'双床房（2人）',triple:'三人房（3人）',total:'所需房间',est:'预估房费',per:'每间每晚',
   over:'这个团超过本酒店该房型的数量，其余可安排在{x}，请直接告诉我。',copied:'已复制，可粘贴到LINE或邮件发送。',
   copyfail:'无法复制，请手动选择文字复制。',hello:'Win您好，我想询问团队报价。',
   f:{hotel:'酒店',name:'姓名',co:'公司',ct:'联系方式',in:'入住',out:'退房',pax:'人数',rooms:'房间需求',need:'其他需求',note:'备注'},
@@ -67,13 +67,14 @@ function calc(){
   let tri=0,tw=0;
   if(mode==='mix'){tri=Math.min(C.triple,Math.floor(pax/3));let r=pax-tri*3;tw=Math.ceil(r/2)}else{tw=Math.ceil(pax/2)}
   const over=tw>C.twin||tri>C.triple;
-  const rooms=tri+tw, cost=rooms*nights*C.rate, w=W[lang];
+  const rooms=tri+tw, grp=rooms>=6, rate=grp||!C.fit?C.rate:C.fit, cost=rooms*nights*rate, w=W[lang];
   box.innerHTML='';
   const add=(h)=>box.insertAdjacentHTML('beforeend',h);
   add(`<p class="mute small">${w.total}</p><b class="big">${fmt(rooms)}</b> <span>${w.room}</span>`);
   if(tw)add(`<div class="rowl"><span>${w.twin}</span><b>${fmt(tw)}</b></div>`);
   if(tri)add(`<div class="rowl"><span>${w.triple}</span><b>${fmt(tri)}</b></div>`);
-  add(`<div class="rowl"><span>${w.est} (${fmt(rooms)} × ${nights} ${w.night} × ${fmt(C.rate)})</span><b>THB ${fmt(cost)}*</b></div>`);
+  if(C.fit)add(`<div class="rowl"><span>${grp?w.pg:w.pf}</span><b>THB ${fmt(rate)}</b></div>`);
+  add(`<div class="rowl"><span>${w.est} (${fmt(rooms)} × ${nights} ${w.night} × ${fmt(rate)})</span><b>THB ${fmt(cost)}*</b></div>`);
   if(over)add(`<p class="warn">${w.over.replace('{x}',(C.over||{})[lang]||'')}</p>`);
   box.dataset.sum=`${pax} pax · ${nights} ${w.night} · ${tw?tw+' Twin':''}${tw&&tri?' + ':''}${tri?tri+' Triple':''}`;
   box.dataset.pax=pax;box.dataset.n=nights;

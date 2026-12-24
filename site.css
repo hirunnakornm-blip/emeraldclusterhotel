@@ -349,6 +349,44 @@ table.grid tbody .thi svg{color:var(--acc)}
 .pb-fit{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 .pricebox .pb-fit b{font-size:17px;color:var(--ink);line-height:1.2}
 @media(max-width:760px){.plans{grid-template-columns:1fr;gap:24px}}
+/* round 4 (24 Dec): per-hotel cut colours, section dividers, room types breakdown */
+:root{--cut:light-dark(#7A5C32,#D9BE8E);--tint:var(--soft);--deep:light-dark(#5E4A2C,#4A3A24)}
+.h-pal{--deep:light-dark(#74464B,#5A3A3E);--cut:light-dark(#6F5466,#CDB3C3);--tint:light-dark(#F4E8E6,#33292A)}
+.h-hip{--deep:light-dark(#763C27,#5C3222);--cut:light-dark(#4D7A78,#9CC5C2);--tint:light-dark(#F3E7E0,#332823)}
+.h-em{--deep:light-dark(#2F4A3E,#26392F);--cut:light-dark(#9A7A45,#D7B985);--tint:light-dark(#E8EFEA,#222D28)}
+.stepno{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:16px;font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.stepno i{display:inline-block;width:auto;height:auto;border-radius:3px;padding:5px 10px;background:var(--cut);color:#fff;font-size:13px;font-weight:600;letter-spacing:.06em;line-height:1.2}
+.stepno::after{content:"";flex:1;min-width:24px;height:2px;background:var(--line)}
+.stepno em{order:3;font-style:normal;font-weight:400;font-size:12px;color:var(--mute);white-space:nowrap}
+.stepno::after{order:2}
+.solid .stepno{margin-bottom:14px}
+.stats.solidbg{border-top:3px solid var(--cut)}
+.joinbar{border-left-color:var(--cut)}.joinbar svg{color:var(--cut)}
+.terms{border-top:3px solid var(--cut)}
+.next a{color:var(--cut)}
+/* room types breakdown */
+.rtb{margin-top:30px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--cut);border-radius:6px;padding:clamp(18px,3vw,28px)}
+.rtb-top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.kick{margin:0 0 6px;font-size:12px;letter-spacing:.16em;font-weight:600;color:var(--cut)}
+.rtb-stats{display:flex;gap:10px;flex-wrap:nowrap}
+.rtb-stats div{min-width:104px;padding:10px 14px;background:var(--tint);border-radius:4px}
+.rtb-stats b{display:block;font-size:28px;font-weight:600;line-height:1;color:var(--acc)}
+.rtb-stats span{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
+table.rtb-t{margin-top:18px;border-color:var(--deep)}
+table.rtb-t thead th{background:var(--deep);border-color:var(--deep);color:#fff;text-align:left;white-space:nowrap}
+table.rtb-t td,table.rtb-t th{text-align:left}
+table.rtb-t th.n,table.rtb-t td.n{text-align:right;font-variant-numeric:tabular-nums}
+table.rtb-t thead .thi svg{color:#fff}
+table.rtb-t td small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+table.rtb-t td b{font-weight:600}
+table.rtb-t td.dash{color:var(--mute);opacity:.5}
+table.rtb-t tr.tot td{border-top:2px solid var(--cut);background:var(--tint)!important}
+.rtb-beds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.rtb-beds div{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:10px;padding:12px 14px;background:var(--tint);border-radius:4px}
+.rtb-beds svg{width:32px;height:32px;color:var(--cut)}
+.rtb-beds b{font-size:26px;font-weight:600;color:var(--acc);line-height:1}
+.rtb-beds span{font-size:14px}
+@media(max-width:620px){.stepno em{display:none}.rtb-stats{flex-wrap:wrap;width:100%}.rtb-stats div{min-width:0;flex:1}.rtb-stats b{font-size:22px}}
 
 .m-pal{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%239C6A6F' stroke-opacity='.16' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 60 Q30 44 60 0 Q90 44 120 60 Q90 76 60 120 Q30 76 0 60Z'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Cpath d='M56.5 53 v14 M56.5 53 h4.5 a3.8 3.8 0 0 1 0 7.6 h-4.5 M53.5 67 h6'/%3E%3Cpath d='M60 44 q3 -5 0 -9 q-3 4 0 9 M60 76 q3 5 0 9 q-3 -4 0 -9 M44 60 q-5 3 -9 0 q4 -3 9 0 M76 60 q5 3 9 0 q-4 -3 -9 0'/%3E%3Cpath d='M0 0 q6 10 0 20 M120 0 q-6 10 0 20 M0 100 q6 10 0 20 M120 100 q-6 10 0 20'/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=dark] .m-pal{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E2B9BD' stroke-opacity='.13' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 60 Q30 44 60 0 Q90 44 120 60 Q90 76 60 120 Q30 76 0 60Z'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Cpath d='M56.5 53 v14 M56.5 53 h4.5 a3.8 3.8 0 0 1 0 7.6 h-4.5 M53.5 67 h6'/%3E%3Cpath d='M60 44 q3 -5 0 -9 q-3 4 0 9 M60 76 q3 5 0 9 q-3 -4 0 -9 M44 60 q-5 3 -9 0 q4 -3 9 0 M76 60 q5 3 9 0 q-4 -3 -9 0'/%3E%3Cpath d='M0 0 q6 10 0 20 M120 0 q-6 10 0 20 M0 100 q6 10 0 20 M120 100 q-6 10 0 20'/%3E%3C/g%3E%3C/svg%3E")}

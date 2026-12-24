@@ -388,6 +388,50 @@ table.rtb-t tr.tot td{border-top:2px solid var(--cut);background:var(--tint)!imp
 .rtb-beds span{font-size:14px}
 @media(max-width:620px){.stepno em{display:none}.rtb-stats{flex-wrap:wrap;width:100%}.rtb-stats div{min-width:0;flex:1}.rtb-stats b{font-size:22px}}
 
+/* ---- compact round (24 Dec): shorter rows, smaller number boxes, tabs; text stays 14px+ ---- */
+.band{padding-block:clamp(32px,4.4vw,60px)}
+table.grid th,table.grid td{padding:6px 12px;line-height:1.35;font-size:15px}
+table.grid thead th{font-size:14px;padding:8px 12px}
+.stats div{padding:12px 16px}
+.stats b{font-size:clamp(24px,2.6vw,30px)}
+.stats span{font-size:14px;margin-top:4px}
+/* tabs */
+.tabs{margin-top:22px}
+.tablist{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:16px}
+.tablist [role=tab]{font:inherit;font-size:15px;font-weight:500;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;color:var(--mute);cursor:pointer;min-height:44px}
+.tablist [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--cut)}
+.tablist [role=tab]:hover{color:var(--ink)}
+.tabs:not(.on) .tp+.tp{margin-top:22px}
+.tp .rooms,.tp .duo.mt,.tp .fac{margin-top:0}
+/* room table card */
+.rtb{margin-top:0;padding:16px 18px}
+.rtb-top{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-bottom:12px}
+.rtb-top h3{font-size:18px}
+.rtb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rtb-chips>span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--bg);white-space:nowrap}
+.rtb-chips b{font-weight:600;color:var(--cut)}
+.rtb-chips svg{width:16px;height:16px;color:var(--cut)}
+table.rtb-t td.nm{white-space:nowrap}
+table.rtb-t td.nm b{font-weight:600}
+.rtb .note{margin-top:10px;font-size:14px}
+/* rates + terms tighter */
+.plans{margin-top:18px}
+.plan{padding:18px 20px 16px;gap:8px}
+.plan-one b{font-size:40px}
+.joinbar{margin-top:12px;padding:12px 16px}
+.terms{padding:12px 16px}
+.terms ol{grid-template-columns:1fr 1fr;column-gap:28px;gap:6px 28px;font-size:14px}
+@media(max-width:760px){.terms ol{grid-template-columns:1fr}}
+/* meetings: halls fill the tab; photo banner kept short so more rooms can be added later */
+.duo.mt .panel>img{aspect-ratio:16/7}
+.every{margin-top:12px}
+@media(max-width:620px){
+ .tablist{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .tablist [role=tab]{white-space:nowrap;padding:10px 12px}
+ table.grid th,table.grid td{padding:6px 9px;font-size:14px}
+ .rtb{padding:12px}
+}
+
 .m-pal{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%239C6A6F' stroke-opacity='.16' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 60 Q30 44 60 0 Q90 44 120 60 Q90 76 60 120 Q30 76 0 60Z'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Cpath d='M56.5 53 v14 M56.5 53 h4.5 a3.8 3.8 0 0 1 0 7.6 h-4.5 M53.5 67 h6'/%3E%3Cpath d='M60 44 q3 -5 0 -9 q-3 4 0 9 M60 76 q3 5 0 9 q-3 -4 0 -9 M44 60 q-5 3 -9 0 q4 -3 9 0 M76 60 q5 3 9 0 q-4 -3 -9 0'/%3E%3Cpath d='M0 0 q6 10 0 20 M120 0 q-6 10 0 20 M0 100 q6 10 0 20 M120 100 q-6 10 0 20'/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=dark] .m-pal{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E2B9BD' stroke-opacity='.13' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 60 Q30 44 60 0 Q90 44 120 60 Q90 76 60 120 Q30 76 0 60Z'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Cpath d='M56.5 53 v14 M56.5 53 h4.5 a3.8 3.8 0 0 1 0 7.6 h-4.5 M53.5 67 h6'/%3E%3Cpath d='M60 44 q3 -5 0 -9 q-3 4 0 9 M60 76 q3 5 0 9 q-3 -4 0 -9 M44 60 q-5 3 -9 0 q4 -3 9 0 M76 60 q5 3 9 0 q-4 -3 -9 0'/%3E%3Cpath d='M0 0 q6 10 0 20 M120 0 q-6 10 0 20 M0 100 q6 10 0 20 M120 100 q-6 10 0 20'/%3E%3C/g%3E%3C/svg%3E")}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .m-pal{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E2B9BD' stroke-opacity='.13' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 60 Q30 44 60 0 Q90 44 120 60 Q90 76 60 120 Q30 76 0 60Z'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Cpath d='M56.5 53 v14 M56.5 53 h4.5 a3.8 3.8 0 0 1 0 7.6 h-4.5 M53.5 67 h6'/%3E%3Cpath d='M60 44 q3 -5 0 -9 q-3 4 0 9 M60 76 q3 5 0 9 q-3 -4 0 -9 M44 60 q-5 3 -9 0 q4 -3 9 0 M76 60 q5 3 9 0 q-4 -3 -9 0'/%3E%3Cpath d='M0 0 q6 10 0 20 M120 0 q-6 10 0 20 M0 100 q6 10 0 20 M120 100 q-6 10 0 20'/%3E%3C/g%3E%3C/svg%3E")}}

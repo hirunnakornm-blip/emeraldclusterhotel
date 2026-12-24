@@ -108,6 +108,14 @@ $('#f-copy')?.addEventListener('click',async()=>{
 });
 $('#enq')?.addEventListener('submit',e=>e.preventDefault());
 
+// tabs (all panels show if JS is off)
+$$('[data-tabs]').forEach(tb=>{
+  const bs=[...tb.querySelectorAll(':scope>.tablist>[role=tab]')],ps=[...tb.querySelectorAll(':scope>.tp')];
+  const sel=i=>{bs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});ps.forEach((p,j)=>p.hidden=j!==i)};
+  bs.forEach((b,i)=>{b.addEventListener('click',()=>sel(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();const k=(i+d+bs.length)%bs.length;sel(k);bs[k].focus()}})});
+  tb.classList.add('on');sel(0);
+});
+
 const hd=$('.top');const sz=()=>document.documentElement.style.setProperty('--toph',hd.offsetHeight+'px');sz();addEventListener('resize',sz);
 setLang(lang);
 }

@@ -432,6 +432,82 @@ table.rtb-t td.nm b{font-weight:600}
  .rtb{padding:12px}
 }
 
+/* ---- round 3 (24 Dec): clickable tabs + rail, hotel buttons, full-width layout, colour accents ---- */
+/* top bar: thin hotel-colour line + hotel buttons */
+.top{border-bottom:3px solid var(--acc)}
+.hnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hb{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.hb i{width:9px;height:9px;border-radius:2px;background:var(--acc);flex:none}
+.hb svg{width:16px;height:16px}
+.hb:hover{border-color:var(--acc);color:var(--acc)}
+.hb.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.hb.on i{background:#fff}
+@media(max-width:900px){.hnav{order:5;width:100%}.hb{min-height:34px;padding:0 10px;font-size:13px}}
+/* step rail: reads as jump links */
+.jr ol{align-items:center}
+.jr-l{font-size:13px;color:var(--mute);padding-right:4px;white-space:nowrap}
+.jr a{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.jr a svg{width:14px;height:14px;color:var(--mute)}
+.jr a:hover{border-color:var(--cut);color:var(--cut)}
+.jr a:hover svg{color:var(--cut)}
+.jr a.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.jr a.on i{background:#fff;border-color:#fff;color:var(--deep)}
+.jr a.on svg{color:#fff}
+/* tabs: segmented buttons that look pressable */
+.tabs{margin-top:20px}
+.tabhint{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:14px;color:var(--cut);font-weight:500}
+.tabhint svg{width:18px;height:18px}
+.tablist{display:flex;gap:8px;flex-wrap:wrap;border:0;margin-bottom:16px}
+.tablist [role=tab]{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:500;padding:9px 16px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer;margin:0;box-shadow:0 1px 0 var(--line)}
+.tablist [role=tab] svg{width:18px;height:18px;color:var(--cut)}
+.tablist [role=tab]:hover{border-color:var(--cut);color:var(--cut)}
+.tablist [role=tab][aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.tablist [role=tab][aria-selected=true] svg{color:#fff}
+/* full-width stacks: one panel per row, photo beside content */
+.mstack{display:flex;flex-direction:column;gap:16px}
+.mstack>.panel{display:grid;grid-template-columns:1fr}
+.mstack>.panel.has-ph{grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);align-items:stretch}
+.mstack>.panel>img,.hp-ph img{width:100%;height:100%;min-height:220px;aspect-ratio:auto;object-fit:cover}
+.hp-ph{overflow:hidden}
+.mstack .panel .in{align-content:start}
+/* tables: no sideways scroll; full width */
+table.rs{width:100%;table-layout:auto}
+.lb{display:none}
+/* colour accents (~10-15%) */
+.hh .ph{position:relative;overflow:visible}
+.hh .ph::before{content:"";position:absolute;right:-14px;bottom:-14px;width:58%;height:62%;background:var(--cut);border-radius:6px;z-index:0}
+.hh .ph img{position:relative;z-index:1;border-radius:6px}
+.stats.solidbg{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--cut);border-radius:6px}
+.stats.solidbg b{color:var(--deep)}
+.next a{background:var(--cut);border-color:var(--cut);color:#fff}
+.next a svg{color:#fff}
+.plan.grp .plan-k{display:inline-block;align-self:flex-start;background:var(--acc);color:#fff;padding:3px 10px;border-radius:3px}
+.sec-head h2,#meet>.wrap>h2,#plan h2,#enquiry h2{position:relative}
+.rtb{border-top-color:var(--acc)}
+@media(max-width:820px){.hh .ph::before{right:-8px;bottom:-8px}}
+@media(max-width:760px){.mstack>.panel.has-ph{grid-template-columns:1fr}.mstack>.panel>img,.hp-ph img{min-height:0;aspect-ratio:16/9}}
+/* mobile: tables restack into cards (no sliding) */
+@media(max-width:700px){
+ table.rs,table.rs tbody{display:block;border:0}
+ table.rs thead{display:none}
+ table.rs tr{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;background:var(--card)!important;overflow:hidden}
+ table.rs td{display:block;flex:1 0 30%;box-sizing:border-box;border:0;border-top:1px solid var(--line);padding:6px 10px;text-align:left!important;font-size:15px}
+ table.rs td:first-child{flex:0 0 100%;border-top:0;background:var(--deep);color:#fff;font-weight:600}
+ table.rs td:first-child b{color:#fff}
+ table.rs td.dash{display:none}
+ table.rs tr.tot td{border-top:1px solid var(--line)}
+ table.rs tr.tot td:first-child{background:var(--cut)}
+ table.rs .lb{display:block;font-size:13px;color:var(--mute);font-weight:400}
+ table.rs td .thi svg{display:none}
+}
+.mstack>.panel.has-ph.wide{grid-template-columns:minmax(0,.55fr) minmax(0,2fr)}
+table.rs thead th{white-space:normal;vertical-align:bottom}
+table.rs .thi{gap:4px}
+@media(max-width:760px){.mstack>.panel.has-ph.wide{grid-template-columns:1fr}}
+table.rs thead .thi{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}
+table.rs thead th{white-space:nowrap}
+@media(max-width:620px){.tablist{flex-wrap:wrap;overflow:visible}.tablist [role=tab]{white-space:normal}}
+
 .m-pal{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%239C6A6F' stroke-opacity='.16' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 60 Q30 44 60 0 Q90 44 120 60 Q90 76 60 120 Q30 76 0 60Z'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Cpath d='M56.5 53 v14 M56.5 53 h4.5 a3.8 3.8 0 0 1 0 7.6 h-4.5 M53.5 67 h6'/%3E%3Cpath d='M60 44 q3 -5 0 -9 q-3 4 0 9 M60 76 q3 5 0 9 q-3 -4 0 -9 M44 60 q-5 3 -9 0 q4 -3 9 0 M76 60 q5 3 9 0 q-4 -3 -9 0'/%3E%3Cpath d='M0 0 q6 10 0 20 M120 0 q-6 10 0 20 M0 100 q6 10 0 20 M120 100 q-6 10 0 20'/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=dark] .m-pal{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E2B9BD' stroke-opacity='.13' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 60 Q30 44 60 0 Q90 44 120 60 Q90 76 60 120 Q30 76 0 60Z'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Cpath d='M56.5 53 v14 M56.5 53 h4.5 a3.8 3.8 0 0 1 0 7.6 h-4.5 M53.5 67 h6'/%3E%3Cpath d='M60 44 q3 -5 0 -9 q-3 4 0 9 M60 76 q3 5 0 9 q-3 -4 0 -9 M44 60 q-5 3 -9 0 q4 -3 9 0 M76 60 q5 3 9 0 q-4 -3 -9 0'/%3E%3Cpath d='M0 0 q6 10 0 20 M120 0 q-6 10 0 20 M0 100 q6 10 0 20 M120 100 q-6 10 0 20'/%3E%3C/g%3E%3C/svg%3E")}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .m-pal{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E2B9BD' stroke-opacity='.13' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 60 Q30 44 60 0 Q90 44 120 60 Q90 76 60 120 Q30 76 0 60Z'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Cpath d='M56.5 53 v14 M56.5 53 h4.5 a3.8 3.8 0 0 1 0 7.6 h-4.5 M53.5 67 h6'/%3E%3Cpath d='M60 44 q3 -5 0 -9 q-3 4 0 9 M60 76 q3 5 0 9 q-3 -4 0 -9 M44 60 q-5 3 -9 0 q4 -3 9 0 M76 60 q5 3 9 0 q-4 -3 -9 0'/%3E%3Cpath d='M0 0 q6 10 0 20 M120 0 q-6 10 0 20 M0 100 q6 10 0 20 M120 100 q-6 10 0 20'/%3E%3C/g%3E%3C/svg%3E")}}
